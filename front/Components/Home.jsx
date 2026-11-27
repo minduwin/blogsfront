@@ -32,8 +32,10 @@ export default function Home() {
         OPINION_POLITICS: {label: 'Opinion & Politics', icon: FaBalanceScale},
     };
 
+    const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
     useEffect(() => {
-        fetch('http://localhost:5000/api/home')
+        fetch(`${BASE_URL}/api/home`)
         .then((res) => {
             if (!res.ok) throw new Error('Network response failed.');
             return res.json();

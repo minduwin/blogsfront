@@ -24,8 +24,10 @@ export default function PostDetails() {
         OPINION_POLITICS: {label: 'Opinion & Politics'},
     };
 
+    const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
     const fetchPost = () => {
-        fetch(`http://localhost:5000/api/home/${id}`)
+        fetch(`${BASE_URL}/api/home/${id}`)
         .then((res) => {
             if (!res.ok) throw new Error('Network response failed.');
             return res.json();
