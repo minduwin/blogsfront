@@ -1,5 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-const API_URL = `${BASE_URL}/api`;
+const API_URL = 'http://localhost:5000/api';
 const TOKEN_KEY = 'api_user_token';
 
 export const authService = {
@@ -35,13 +34,13 @@ export const authService = {
     },
 
     // 3. Posting an article
-    posting: async (title, content, category, published) => {
+    posting: async (title, content, category, imageUrl, published) => {
         const response = await fetch(`${API_URL}/blog`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json',
                         ...authService.getAuthHeader()
             },
-            body: JSON.stringify({ title, content, category, published }),
+            body: JSON.stringify({ title, content, category, imageUrl, published }),
         });
 
         const data = await response.json();
@@ -65,13 +64,13 @@ export const authService = {
     },
 
     //. 5. Helper to edit article
-    editArticle: async (postId, title, content, category, published) => {
+    editArticle: async (postId, title, content, category, imageUrl, published) => {
         const response = await fetch(`${API_URL}/blog/${postId}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json',
                         ...authService.getAuthHeader()
             },
-            body: JSON.stringify({ title, content, category, published }),
+            body: JSON.stringify({ title, content, category, imageUrl, published }),
         });
 
         const data = await response.json();

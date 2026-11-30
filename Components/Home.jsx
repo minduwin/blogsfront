@@ -32,10 +32,8 @@ export default function Home() {
         OPINION_POLITICS: {label: 'Opinion & Politics', icon: FaBalanceScale},
     };
 
-    const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-
     useEffect(() => {
-        fetch(`${BASE_URL}/api/home`)
+        fetch('http://localhost:5000/api/home')
         .then((res) => {
             if (!res.ok) throw new Error('Network response failed.');
             return res.json();
@@ -48,8 +46,21 @@ export default function Home() {
     }, [])
 
     if (loading) return <p>Loading articles...</p>
-    if (posts.length === 0) return <p>No blog posts found.</p>
-
+    if (posts.length === 0) return (
+        <div>
+            <div className='blogHead'>
+                <h1>alterNative</h1>
+                <div className='headNav'>
+                    <Navbar />
+                </div>
+            </div>
+            <div className='openMessage'>
+                <h3>There's no post yet...</h3>
+                <p>Register and be the first to post!</p>    
+            </div>
+        </div>
+    )             
+        
     return (
         <div>
             <div className='blogHead'>
@@ -72,7 +83,7 @@ export default function Home() {
                                     </Link>
                                 </div>
                                 <div className='highImage'>
-                                    <img src={post.imageUrl || "/images/default.jpg"} alt={post.title}/>
+                                    <img src={post.imageUrl} alt={post.title}/>
                                 </div>
                             </article>
                         ))}
@@ -83,7 +94,7 @@ export default function Home() {
                         {posts.map((post) => (
                             <Link to={`/postDetails/${post.id}`} key={post.id} className='postLink'>
                                 <div className='artContainer'>
-                                    <img src={post.imageUrl || "/images/default.jpg"} alt={post.title} />
+                                    <img src={post.imageUrl} alt={post.title} />
                                     <span>{categories[post.category]?.label || post.category}</span>
                                     <h3>{post.title}</h3>
                                     <p>{post.content.substring(0, 50)}...</p>

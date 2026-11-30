@@ -6,7 +6,7 @@ import { FaFacebook, FaGoogle, FaApple } from 'react-icons/fa';
 const CardBackground = ({ activeView }) => (
     <div className={`card-bg ${
         activeView === 'login' ? 'login' : ''}`}>
-            <img src="./src/assets/hero.jpg" alt="" />
+            {/* <img src="./src/assets/hero.jpg" alt="" /> */}
         </div>
 );
 

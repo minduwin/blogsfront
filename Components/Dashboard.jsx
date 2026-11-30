@@ -19,6 +19,7 @@ export default function BlogDash() {
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
     const [category, setCategory] = useState('TECHNOLOGY')
+    const [imageUrl, setImageUrl] = useState('');
     const [published, setPublished] = useState(false);
 
     // Filter dashboard posts
@@ -40,12 +41,10 @@ export default function BlogDash() {
         OPINION_POLITICS: 'Opinion & Politics',
     };
 
-    const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-
     // Reusable fetch function
     const fetchPosts = async () => {
         try {
-            const res = await fetch(`${BASE_URL}/api/blog`, {
+            const res = await fetch(`http://localhost:5000/api/blog`, {
                 headers: {
                     ...authService.getAuthHeader()
                 }
@@ -70,6 +69,7 @@ export default function BlogDash() {
         setTitle(post.title);
         setContent(post.content);
         setCategory(post.category || 'TECHNOLOGY');
+        setImageUrl(post.imageUrl);
         setPublished(post.published);
         setDashMode(false);
     };
@@ -79,11 +79,11 @@ export default function BlogDash() {
         try {
             if (editingPostId) {
                 // Update existing post
-                await authService.editArticle(editingPostId, title, content, category, published);
+                await authService.editArticle(editingPostId, title, content, category, imageUrl, published);
                 alert('Article edited successfully!');
                 setEditingPostId(null);  // Clear editing mode
             } else {
-                await authService.posting(title, content, category, published);
+                await authService.posting(title, content, category, imageUrl, published);
                 alert('Article posted successfully!')
             }
 
@@ -91,6 +91,7 @@ export default function BlogDash() {
             setTitle('');
             setContent('');
             setCategory('TECHNOLOGY');
+            setImageUrl('')
             setPublished(false);
             setDashMode(true);
             fetchPosts();
@@ -156,7 +157,6 @@ export default function BlogDash() {
     }
 
     if (loading) return <p>Loading articles...</p>
-    if (posts.length === 0) return <p>No blog posts found.</p>
 
     // Filter by matching the author's name from the API to the user in the token
     const userPosts = posts.filter((post) => post.author.name === currentUser?.name);
@@ -243,6 +243,15 @@ export default function BlogDash() {
                                             </option>
                                         ))}
                                     </select>
+                                </div>
+                                <div className="imgInput">
+                                    <input 
+                                        type="text" 
+                                        name="imageUrl"
+                                        value={imageUrl}
+                                        onChange={(e) => setImageUrl(e.target.value)}
+                                        placeholder="Insert image url - Portrait is preferable"
+                                    />
                                 </div>
                                 <textarea 
                                     name="content" 
