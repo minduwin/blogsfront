@@ -41,10 +41,12 @@ export default function BlogDash() {
         OPINION_POLITICS: 'Opinion & Politics',
     };
 
+    const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+
     // Reusable fetch function
     const fetchPosts = async () => {
         try {
-            const res = await fetch(`http://localhost:5000/api/blog`, {
+            const res = await fetch(`${API_URL}/blog`, {
                 headers: {
                     ...authService.getAuthHeader()
                 }
